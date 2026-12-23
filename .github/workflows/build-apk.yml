@@ -15,6 +15,11 @@ jobs:
           data = json.load(open('project_files.txt', encoding='utf-8'))
           for path, content in data.items():
               os.makedirs(os.path.dirname(path), exist_ok=True)
+              if path.endswith('app/build.gradle'):
+                  content = content.replace(
+                      "implementation 'androidx.appcompat:appcompat:1.7.0'",
+                      "implementation 'androidx.appcompat:appcompat:1.7.0'\n    implementation(platform('org.jetbrains.kotlin:kotlin-bom:1.8.22'))"
+                  )
               with open(path, 'w', encoding='utf-8') as f:
                   f.write(content)
           PY
